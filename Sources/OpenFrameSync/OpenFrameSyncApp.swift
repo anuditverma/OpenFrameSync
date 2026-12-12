@@ -1,9 +1,21 @@
 import Accessibility
+import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
 
+@MainActor
+private final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        guard let url = Bundle.main.url(forResource: "CableLoop", withExtension: "png"),
+              let icon = NSImage(contentsOf: url) else { return }
+        NSApp.applicationIconImage = icon
+    }
+}
+
 @main
 struct OpenFrameSyncApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+
     var body: some Scene {
         Window("OpenFrameSync", id: "transfer") {
             TransferView()

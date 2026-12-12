@@ -2,7 +2,7 @@
 
 <h1 align="center">OpenFrameSync</h1>
 <p align="center">Send photos from your Mac to a digital frame over USB, and bring favorites back.</p>
-<p align="center"><strong>macOS 14+</strong> · Works offline · MIT licensed</p>
+<p align="center"><strong>Version 1.0.0</strong> · <strong>macOS 14+</strong> · Works offline · MIT licensed</p>
 
 OpenFrameSync is a free, community-built Mac app for managing photos on digital frames. Connect a frame, drop in a few JPEGs, and send them together. Photos travel directly over the cable. The app runs under your regular Mac account.
 

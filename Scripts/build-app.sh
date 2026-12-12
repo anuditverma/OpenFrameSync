@@ -6,7 +6,7 @@ swift build "$@"
 binary_dir=$(swift build "$@" --show-bin-path)
 app="$PWD/.build/OpenFrameSync.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-cp Assets/CableLoop.png "$app/Contents/Resources/CableLoop.png"
+rm -f "$app/Contents/Resources/CableLoop.png" # Removed in 0.7.3; clean older local builds.
 cp Assets/AppIcon.icns "$app/Contents/Resources/AppIcon.icns"
 cp "$binary_dir/OpenFrameSync" "$app/Contents/MacOS/OpenFrameSync"
 cp "$binary_dir/PexarPTP" "$app/Contents/MacOS/PexarPTP"
@@ -22,8 +22,8 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
     <key>CFBundleIconFile</key><string>AppIcon.icns</string>
     <key>CFBundleName</key><string>OpenFrameSync</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleVersion</key><string>11</string>
-    <key>CFBundleShortVersionString</key><string>0.7.2</string>
+    <key>CFBundleVersion</key><string>12</string>
+    <key>CFBundleShortVersionString</key><string>0.7.3</string>
     <key>LSMinimumSystemVersion</key><string>14.0</string>
     <key>NSHighResolutionCapable</key><true/>
 </dict>

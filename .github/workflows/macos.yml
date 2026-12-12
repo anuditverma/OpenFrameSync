@@ -1,0 +1,20 @@
+name: macOS build and tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the app bundle
+        run: ./Scripts/build-app.sh
+      - name: Run Swift tests
+        run: swift test
+      - name: Check the packaged app and USB helper
+        run: |
+          codesign --verify --deep --strict .build/OpenFrameSync.app
+          .build/OpenFrameSync.app/Contents/MacOS/PexarPTP --self-test

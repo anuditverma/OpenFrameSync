@@ -1,51 +1,44 @@
-# OpenFrameSync
-A free, open-source, native macOS application for transferring photos to compatible digital photo frames directly over USB. The Pexar prototype uses macOS Image Capture for USB transfers. No cloud. No subscriptions. Just your memories.
+<p align="center"><img src="Assets/CableLoop.png" width="112" height="112" alt="A mint USB cable framing a mountain and coral sun"></p>
 
-## Development prototype
+<h1 align="center">OpenFrameSync</h1>
+<p align="center">Send photos from your Mac to a digital frame over USB, and bring favorites back.</p>
+<p align="center"><strong>macOS 14+</strong> · Works offline · MIT licensed</p>
 
-The prototype sends a queue of JPEGs to a Lexar Pexar frame over USB without
-administrator privileges. Additional frame models require separate hardware
-verification.
+OpenFrameSync is a free, community-built Mac app for managing photos on digital frames. Connect a frame, drop in a few JPEGs, and send them together. Photos travel directly over the cable. The app runs under your regular Mac account.
 
-1. On a Mac with the Swift command-line tools installed, run
-   `./Scripts/build-app.sh`. This prototype does not require Homebrew or gPhoto2.
-2. Open `.build/OpenFrameSync.app` in Finder, or run
-   `open .build/OpenFrameSync.app`. This is a local development build.
-3. Connect the frame with a USB data cable and enable **Settings → Manage photos
-   → Transfer from computer** on the frame.
-4. Use **Choose Photos…** or drop JPEGs from Finder to add to the queue. Later
-   selections and drops append to the list. Use the X beside an item to remove it.
-5. Click **Send Queue** once the frame is ready. Photos transfer in order. Use
-   **Stop After Current** to leave the remaining photos queued.
-6. Check the frame to see the photos. **Send Test Photo** sends a generated
-   blue JPEG with a unique label.
+**Tested frame** · Lexar Pexar PX-110. JPEG uploads, browsing, and copying a file back have been verified on hardware. Bulk copy and deletion still need on-frame confirmation. If you own another model, a [compatibility report](CONTRIBUTING.md#report-a-frame) helps us decide which frames to support next.
 
-OpenFrameSync accepts JPEGs up to 32 MiB each. It preserves the original image
-bytes, leaves the Mac files untouched, and uses unique filenames on the frame.
-The queue stays in the window for the current session. If the frame
-is unavailable before the next photo starts, the photo stays marked Ready.
-Reconnect and click **Check Connection** to continue. If a transfer stops
-with an unconfirmed outcome, check the frame before removing and re-adding
-that photo. Sending the queue again sends only items still marked Ready.
+## Build and open the app
 
-Use **Browse Frame…** to see the first 100 entries exposed in the frame’s
-DCIM folder over USB. Command-click to add individual files to the selection,
-Shift-click to select a range, or use **Select All Files** to select the files
-shown. **Copy to Mac…** saves the selection to a folder without replacing
-existing files. **Delete from Frame…** confirms the selected files, rechecks
-each file on the connected frame, and refreshes the listing afterward.
-Each batch stops on the first error and reports how many files succeeded. The browser only manages the USB-visible folder. Whether a
-deleted USB file is also removed from the slideshow depends on the frame.
-Copies from the frame are limited to 128 MiB per file in this prototype.
-
-Run `swift test` to check target selection and transfer results without a frame,
-and `.build/OpenFrameSync.app/Contents/MacOS/PexarPTP --self-test` to check JPEG
-generation and PTP metadata.
-
-If the standalone Apple Command Line Tools can't load the Swift Testing macros,
-pass their installed location explicitly:
+On macOS 14 or later, use Xcode or Apple Command Line Tools with **Swift 6 or later**. Check your toolchain with `swift --version`. To install the Command Line Tools, run `xcode-select --install`.
 
 ```sh
-testing_plugin="$(xcode-select -p)/usr/lib/swift/host/plugins/testing/libTestingMacros.dylib"
-swift test --disable-xctest -Xswiftc -load-plugin-library -Xswiftc "$testing_plugin"
+git clone https://github.com/anuditverma/OpenFrameSync.git
+cd OpenFrameSync
+./Scripts/build-app.sh
+open .build/OpenFrameSync.app
 ```
+
+The script creates a locally signed development app with its USB helper inside. Open the app bundle to use both components.
+
+## Send your first photos
+
+1. Connect the Pexar to your Mac with a USB data cable. On the frame, turn on **Settings → Manage photos → Transfer from computer**.
+2. In OpenFrameSync, click **Check Connection**. To try the connection with a generated image, click **Send Test Photo**.
+3. Drag JPEGs into the window or click **Choose Photos…**. Each drop or selection adds to the queue.
+4. Click **Send Queue**. Choose **Stop After Current** to finish the current photo and leave the rest queued.
+
+| Task | What to expect |
+| --- | --- |
+| Send photos | JPEGs up to 32 MiB each. The app preserves the image bytes and gives each upload a unique filename. Sending the same photo in a later session can create a second copy. |
+| Browse the frame | **Browse Frame…** lists up to 100 entries directly inside the USB-visible DCIM folder. The frame’s slideshow library can differ from this list. |
+| Copy photos back | Command-click individual files, Shift-click a range, or choose **Select All Files**. **Copy to Mac…** saves files up to 128 MiB each and keeps existing Mac files. |
+| Delete from the frame | **Delete from Frame…** asks for confirmation and rechecks each selected file. A batch stops at the first error. The effect on the slideshow library depends on the frame. |
+
+**If a transfer stops**, check the cable and the frame’s transfer setting, then click **Check Connection**. Photos still marked **Ready** can resume with **Send Queue**. For an unconfirmed upload, check the frame before adding the photo again. The queue lasts for the current app session.
+
+## Contribute
+
+Hardware reports, usability feedback, and focused pull requests are welcome. The [contributor guide](CONTRIBUTING.md) covers device reports, the SwiftUI app and native USB helper, and running the tests without a frame.
+
+Released under the [MIT License](LICENSE).

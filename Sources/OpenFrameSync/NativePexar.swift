@@ -157,7 +157,7 @@ actor NativePexar: PexarTransfer {
 
     static func marker(_ name: String, in output: String) -> String? {
         let prefix = "\(name) "
-        return output.split(whereSeparator: \.isNewline).compactMap { line in
+        return output.split(whereSeparator: \.isNewline).compactMap { line -> String? in
             guard line.hasPrefix(prefix) else { return nil }
             let value = line.dropFirst(prefix.count)
             return value.wholeMatch(of: /[0-9A-F]{8}/) == nil ? nil : String(value)

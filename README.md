@@ -8,6 +8,12 @@ OpenFrameSync is a free, community-built Mac app for managing photos on digital 
 
 **Tested frame** · Lexar Pexar PX-110. JPEG uploads, browsing, and copying a file back have been verified on hardware. Bulk copy and deletion still need on-frame confirmation. If you own another model, a [compatibility report](CONTRIBUTING.md#report-a-frame) helps us decide which frames to support next.
 
+## Download for Mac
+
+[**Download OpenFrameSync.dmg**](https://github.com/anuditverma/OpenFrameSync/releases/latest/download/OpenFrameSync.dmg) · [Release notes and checksums](https://github.com/anuditverma/OpenFrameSync/releases)
+
+Requires Apple silicon and macOS 14 or later. Open the disk image, drag **OpenFrameSync** to **Applications**, then eject the disk image. The app is ad hoc signed and lacks Apple notarization, so macOS may block it on first launch.
+
 ## Build and open the app
 
 On macOS 14 or later, use Xcode or Apple Command Line Tools with **Swift 6 or later**. Check your toolchain with `swift --version`. To install the Command Line Tools, run `xcode-select --install`.
